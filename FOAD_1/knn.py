@@ -124,7 +124,7 @@ class KNN:
 
 
 if __name__ == "__main__":
-	X_normalized, Y, _ = load_normalized_data(file_path="bienetre.csv")
+	X_normalized, Y, _ = load_normalized_data(file_path="../bienetre.csv")
 
 	knn = KNN(n_neighbors=5)
 
