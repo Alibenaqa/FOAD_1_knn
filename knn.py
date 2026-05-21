@@ -7,19 +7,13 @@ class KNN:
 		self.X_train = None
 		self.y_train = None
 
-	# ------------------------------------------------------------------ #
-	#  Fit                                                                 #
-	# ------------------------------------------------------------------ #
-
+	#  Fit #
 	def fit(self, X, y):
 		"""Mémorise les données d'entraînement."""
 		self.X_train = [list(x) for x in X]
 		self.y_train = list(y)
 
-	# ------------------------------------------------------------------ #
-	#  Predict                                                             #
-	# ------------------------------------------------------------------ #
-
+	#  Predict #
 	def _euclidean_distance(self, x1, x2):
 		return sum((a - b) ** 2 for a, b in zip(x1, x2)) ** 0.5
 
@@ -39,10 +33,7 @@ class KNN:
 		"""Prédit la classe de chaque exemple de X."""
 		return [self._predict_one(list(x)) for x in X]
 
-	# ------------------------------------------------------------------ #
-	#  Evaluate (cross-validation stratifiée + F1-weighted)               #
-	# ------------------------------------------------------------------ #
-
+	#  Evaluate (cross-validation stratifiée + F1-weighted) #
 	def _f1_weighted(self, y_true, y_pred):
 		classes = list(set(y_true))
 		total = len(y_true)
@@ -108,9 +99,7 @@ class KNN:
 		print("-" * 20)
 		return scores
 
-	# ------------------------------------------------------------------ #
-	#  Grid Search                                                         #
-	# ------------------------------------------------------------------ #
+	#  Grid Search #
 
 	def grid_search(self, X, y, n_neighbors_range=range(1, 20, 2),
 					n_splits=10, scoring="f1_weighted"):
