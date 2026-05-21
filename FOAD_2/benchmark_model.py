@@ -1,6 +1,7 @@
 from sklearn.model_selection import StratifiedKFold, GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
 
 
 def find_optimal_params(
@@ -44,6 +45,15 @@ def find_optimal_model(
 				"max_depth":         [None, 3, 5, 10, 15, 20],
 				"min_samples_split": [2, 5, 10],
 				"min_samples_leaf":  [1, 2, 4],
+			},
+		),
+		"RandomForestClassifier": (
+			RandomForestClassifier,
+			{
+				"n_estimators":      [50, 100, 200],
+				"criterion":         ["gini", "entropy"],
+				"max_depth":         [None, 5, 10, 20],
+				"min_samples_split": [2, 5, 10],
 			},
 		),
 	}
